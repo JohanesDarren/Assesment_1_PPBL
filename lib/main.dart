@@ -23,31 +23,20 @@ class VividVaultApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'VividVault (Assessment 1)',
+      title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF6366F1), // Indigo
-          secondary: const Color(0xFFF43F5E), // Rose
-          tertiary: const Color(0xFF10B981), // Emerald
-          surface: const Color(0xFFF8FAFC),
-        ),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          color: Colors.white,
-        ),
       ),
-      // Menggunakan MainNavigation untuk menangani perpindahan halaman
-      home: const MainNavigation(),
+      home: const MainNavigation(title: 'Flutter Demo Home Page'),
     );
   }
 }
 
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+  final String title;
+  const MainNavigation({super.key, required this.title});
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -55,51 +44,30 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
-  
-  final List<Widget> _pages = [
-    const Home(title: 'VividVault'),
-    const SettingsPage(),
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_currentIndex],
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => HiveService.tambahCepat("Quick Gem #${HiveService.totalData() + 1}"),
-        label: const Text("Quick Drop", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.1)),
-        icon: const Icon(Icons.bolt_rounded),
-        backgroundColor: const Color(0xFF6366F1),
-        foregroundColor: Colors.white,
-        elevation: 8,
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (c) => const SettingsPage())),
+            icon: const Icon(Icons.settings),
+          )
+        ],
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, -2))
-          ],
-        ),
-        child: NavigationBar(
-          selectedIndex: _currentIndex,
-          onDestinationSelected: (index) => setState(() => _currentIndex = index),
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFF6366F1).withOpacity(0.1),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF6366F1)),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings_rounded, color: Color(0xFF6366F1)),
-              label: 'Settings',
-            ),
-          ],
-        ),
+      body: const Home(title: 'Vault'),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => HiveService.tambahCepat("Data #${HiveService.totalData() + 1}"),
+        tooltip: 'Add Data',
+        child: const Icon(Icons.add),
       ),
     );
   }
 }
+
+
 
 
