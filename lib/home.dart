@@ -91,14 +91,7 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _onQuickAdd,
-        label: const Text("Quick Drop", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.1)),
-        icon: const Icon(Icons.bolt_rounded),
-        backgroundColor: const Color(0xFF6366F1),
-        foregroundColor: Colors.white,
-        elevation: 8,
-      ),
+      // Hapus FloatingActionButton dari sini karena sudah dipindah ke MainNavigation
     );
   }
 

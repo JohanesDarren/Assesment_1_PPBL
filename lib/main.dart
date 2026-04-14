@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'home.dart';
+import 'settings.dart';
 import 'hive_service.dart';
 
 void main() async {
@@ -39,9 +40,66 @@ class VividVaultApp extends StatelessWidget {
           color: Colors.white,
         ),
       ),
-      // Navigasi ke halaman utama (Home)
-      home: const Home(title: 'VividVault'),
+      // Menggunakan MainNavigation untuk menangani perpindahan halaman
+      home: const MainNavigation(),
     );
   }
 }
+
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({super.key});
+
+  @override
+  State<MainNavigation> createState() => _MainNavigationState();
+}
+
+class _MainNavigationState extends State<MainNavigation> {
+  int _currentIndex = 0;
+  
+  final List<Widget> _pages = [
+    const Home(title: 'VividVault'),
+    const SettingsPage(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_currentIndex],
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => HiveService.tambahCepat("Quick Gem #${HiveService.totalData() + 1}"),
+        label: const Text("Quick Drop", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.1)),
+        icon: const Icon(Icons.bolt_rounded),
+        backgroundColor: const Color(0xFF6366F1),
+        foregroundColor: Colors.white,
+        elevation: 8,
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, -2))
+          ],
+        ),
+        child: NavigationBar(
+          selectedIndex: _currentIndex,
+          onDestinationSelected: (index) => setState(() => _currentIndex = index),
+          backgroundColor: Colors.white,
+          indicatorColor: const Color(0xFF6366F1).withOpacity(0.1),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded, color: Color(0xFF6366F1)),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.settings_outlined),
+              selectedIcon: Icon(Icons.settings_rounded, color: Color(0xFF6366F1)),
+              label: 'Settings',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 
