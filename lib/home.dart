@@ -73,7 +73,7 @@ class _HomeState extends State<Home> {
         ),
         Expanded(
           child: ValueListenableBuilder(
-            valueListenable: HiveService.box.listenable(),
+            valueListenable: HiveService.box.listenable(), // API pada box.listenable()
             builder: (context, Box box, _) {
               if (box.isEmpty) return const Center(child: Text("Vault is empty."));
 

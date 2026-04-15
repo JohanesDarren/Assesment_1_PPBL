@@ -8,10 +8,7 @@ void main() async {
   // Menjamin inisialisasi binding Flutter sebelum memulai
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1. [API] Hive.initFlutter() - Inisialisasi Hive untuk platform Flutter
   await Hive.initFlutter();
-
-  // 2. [API] Hive.openBox() - Membuka box spesifik agar bisa diakses di seluruh aplikasi
   await Hive.openBox(HiveService.boxName);
 
   runApp(const VividVaultApp());
